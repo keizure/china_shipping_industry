@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "Skill(superpowers:brainstorming)",
+      "Bash(tree:*)",
+      "Bash(git add:*)",
+      "Bash(git commit -m \"$\\(cat <<''EOF''\ndocs: 添加知识库自动更新 skill 设计文档\n\n设计三个 Claude Code 自定义命令（note-deep/note-data/note-foundation），\n通过混合 AI 框架 + 网络搜索的方式自动化维护航运行业知识库。\n\nCo-Authored-By: Claude Sonnet 4.5 \\(1M context\\) <noreply@anthropic.com>\nEOF\n\\)\")",
+      "Skill(superpowers:writing-plans)",
+      "Bash(git commit:*)",
+      "Skill(superpowers:subagent-driven-development)"
+    ]
+  }
+}
