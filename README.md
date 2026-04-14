@@ -27,6 +27,9 @@
 **想了解江苏造船业？**
 → [01_deep_dives/jiangsu_shipyards.md](01_deep_dives/jiangsu_shipyards.md)
 
+**想了解中国船东群体（COSCO、招商轮船、市场格局、盈利模式、301调查……）？**
+→ [01_deep_dives/ship_owners.md](01_deep_dives/ship_owners.md)
+
 **想看最新运价指数（SCFI、CCFI、BDI……）？**
 → [02_data/market_indices.md](02_data/market_indices.md)
 
@@ -61,7 +64,8 @@ china_shipping_industry/
 │   ├── shipbuilding.md             造船业竞争地位、企业格局、技术突破
 │   ├── ship_finance.md             船价、TCE、OPEX、买租策略、融资租赁
 │   ├── green_shipping.md           IMO减排目标、燃料路线图、中国绿色船
-│   └── jiangsu_shipyards.md        江苏造船：全国第一大省，民营主导
+│   ├── jiangsu_shipyards.md        江苏造船：全国第一大省，民营主导
+│   └── ship_owners.md              中国船东群体：格局、主要企业、盈利模式、挑战与展望
 │
 ├── 02_data/                        ← 数据层（定期更新）
 │   ├── market_indices.md           运价指数快照（SCFI/CCFI/CTFI等）
