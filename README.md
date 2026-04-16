@@ -30,6 +30,12 @@
 **想了解中国船东群体（COSCO、招商轮船、市场格局、盈利模式、301调查……）？**
 → [01_deep_dives/ship_owners.md](01_deep_dives/ship_owners.md)
 
+**想了解江苏船东（内河单船主、江苏远洋、省属国企、绿色转型……）？**
+→ [01_deep_dives/jiangsu_shipowners.md](01_deep_dives/jiangsu_shipowners.md)
+
+**想理解 VLCC 运价为什么会暴涨暴跌（地缘政治冲击、霍尔木兹封锁、供给机制）？**
+→ [01_deep_dives/vlcc_rate_dynamics.md](01_deep_dives/vlcc_rate_dynamics.md)
+
 **想看最新运价指数（SCFI、CCFI、BDI……）？**
 → [02_data/market_indices.md](02_data/market_indices.md)
 
@@ -65,7 +71,9 @@ china_shipping_industry/
 │   ├── ship_finance.md             船价、TCE、OPEX、买租策略、融资租赁
 │   ├── green_shipping.md           IMO减排目标、燃料路线图、中国绿色船
 │   ├── jiangsu_shipyards.md        江苏造船：全国第一大省，民营主导
-│   └── ship_owners.md              中国船东群体：格局、主要企业、盈利模式、挑战与展望
+│   ├── ship_owners.md              中国船东群体：格局、主要企业、盈利模式、挑战与展望
+│   ├── jiangsu_shipowners.md       江苏船东：内河单船主、省级国企、绿色转型
+│   └── vlcc_rate_dynamics.md       VLCC运价波动机制：地缘政治冲击、供给传导、霍尔木兹事件复盘
 │
 ├── 02_data/                        ← 数据层（定期更新）
 │   ├── market_indices.md           运价指数快照（SCFI/CCFI/CTFI等）
