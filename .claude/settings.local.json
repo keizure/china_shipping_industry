@@ -11,7 +11,8 @@
       "Bash(xxd:*)",
       "Bash(git -C /Users/liangjinrun/keisure/notebook/china_shipping_industry log --oneline -8)",
       "Bash(git -C /Users/liangjinrun/keisure/notebook/china_shipping_industry show 615658b -- .claude/commands/note-data.md)",
-      "mcp__websearch__web_search"
+      "mcp__websearch__web_search",
+      "Skill(pit:personal-plan)"
     ]
   }
 }
