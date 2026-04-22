@@ -1,6 +1,6 @@
 # LLM Wiki 模式升级设计文档
 
-**日期**：2026-04-21
+**日期**：2026-04-21（2026-04-22 补充 RSS 订阅层设计）
 **状态**：待实现
 **参考**：Karpathy「LLM Wiki」模式（https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f）
 **目标**：将现有知识库从"按层写入"模式升级为完整的 LLM Wiki 闭环，覆盖摄入、查询、健康维护三大操作。
@@ -46,9 +46,13 @@ china_shipping_industry/
 │   ├── reports/                PDF/Word（年报、行业报告）
 │   └── notes/                  个人笔记、读书笔记
 │
+├── sources/                    ← 新增 · 来源管理层
+│   ├── sources.md              从 02_data/ 移入，人类可读完整来源清单
+│   └── feeds.opml              ← 新增，RSS 订阅清单（可导入 RSS 阅读器）
+│
 ├── 00_foundation/              Wiki 层（不变）
 ├── 01_deep_dives/              Wiki 层（不变）
-├── 02_data/                    Wiki 层（不变）
+├── 02_data/                    Wiki 层（sources.md 移走后不变）
 ├── 03_analysis/                Wiki 层（不变）
 │
 ├── README.md                   人类导航（不变）
@@ -58,11 +62,12 @@ china_shipping_industry/
 │
 └── .claude/commands/
     ├── note-ingest.md          ← 新增
+    ├── note-check-feeds.md     ← 新增
     ├── note-lint.md            ← 新增
     ├── note-query.md           ← 新增
-    ├── note-deep.md            小改：结束步骤追加 log.md
-    ├── note-data.md            小改：结束步骤追加 log.md
-    └── note-foundation.md     小改：结束步骤追加 log.md
+    ├── note-deep.md            小改：结束步骤追加 log.md；sources 路径更新
+    ├── note-data.md            小改：结束步骤追加 log.md；sources 路径更新
+    └── note-foundation.md     小改：结束步骤追加 log.md；sources 路径更新
 ```
 
 ### 两个特殊导航文件的区别
@@ -130,11 +135,59 @@ Step 3：写入阶段（两种模式共用）
 **重要约束**：
 - `raw/` 目录下的文件只新增，不修改、不删除（与 Wiki 层完全独立）
 - 不修改 `03_analysis/` 内的个人判断内容
-- 来源可信度按 `02_data/sources.md` 的分级标准过滤
+- 来源可信度按 `sources/sources.md` 的分级标准过滤
 
 ---
 
-### 3.2 `/note-query` — 基于 Wiki 提问 + 答案归档
+### 3.2 `/note-check-feeds` — RSS 批量订阅检查
+
+**触发示例**：
+```
+/note-check-feeds
+/note-check-feeds --days 14   （检查过去14天，默认7天）
+```
+
+**执行流程**：
+
+```
+Step 1：读取 sources/feeds.opml，提取所有 feed URL
+
+Step 2：逐个抓取 RSS/Atom feed（mcp__webfetch）
+  - 获取最近 N 天的条目（默认 7 天）
+  - 对比 log.md 中已有 ingest 记录，跳过已摄入的 URL
+
+Step 3：LLM 评估相关度，分三级
+  ├── 高相关：明确涉及中国船运/造船/运价/相关企业
+  ├── 可能相关：周边领域（全球航运、能源、贸易政策等）
+  └── 无关：静默过滤，不展示
+
+Step 4：分级呈现 + 交互选择
+  ## 📥 新条目 [日期] — 来自 X 个 feed，共 N 条（过滤无关 K 条）
+
+  ### 高相关（M 条）—— 默认全选
+  1. [标题](url) — 来源 · 日期 · 一句话摘要
+  ...
+  → 直接回车 = 全部摄入 | 输入 "x2 x4" = 排除这几条 | "n" = 全部跳过
+
+  ### 可能相关（P 条）—— 默认跳过
+  4. [标题](url) — 来源 · 日期 · 一句话摘要
+  ...
+  → 直接回车 = 全部跳过 | 输入序号（如 "4 7"）= 摄入这几条
+
+Step 5：对每条选中的 URL 依次调用 note-ingest 流程
+
+Step 6：追加 log.md
+  ## [日期] check-feeds | 检查 X 个 feed，新增 N 条，摄入 M 条
+```
+
+**`sources/feeds.opml` 说明**：
+- OPML 格式（XML），可直接导入 Reeder / Feedly / NetNewsWire 等 RSS 阅读器
+- 只包含有 RSS feed 的来源，是 `sources/sources.md` 的子集
+- 由用户手动维护；LLM 在新增来源时可提示是否补充 feed URL
+
+---
+
+### 3.3 `/note-query` — 基于 Wiki 提问 + 答案归档
 
 **触发示例**：
 ```
@@ -176,7 +229,7 @@ log.md 追加格式：
 
 ---
 
-### 3.3 `/note-lint` — Wiki 健康检查
+### 3.4 `/note-lint` — Wiki 健康检查
 
 **触发示例**：
 ```
@@ -222,7 +275,7 @@ Step 5：追加 log.md
 
 ## 四、现有命令的小改动
 
-三个现有命令（`note-deep` / `note-data` / `note-foundation`）在"共享结束步骤"中增加一步：
+三个现有命令（`note-deep` / `note-data` / `note-foundation`）在"共享结束步骤"中增加一步，同时更新 `sources.md` 路径（`02_data/sources.md` → `sources/sources.md`）：
 
 ```
 原结束步骤：
@@ -287,6 +340,7 @@ Step 5：追加 log.md
 - 定时自动触发（只响应用户主动调用）
 - 搜索引擎集成（qmd 等，wiki 规模到数百页后再考虑）
 - `raw/` 目录下 PDF 的 OCR 处理（依赖外部工具，超出当前范围）
+- `feeds.opml` 从 `sources.md` 自动生成（两者独立维护，OPML 由用户手动更新）
 
 ---
 
@@ -294,11 +348,14 @@ Step 5：追加 log.md
 
 1. `/note-ingest https://...` 能成功抓取网页，判断重要程度，更新 wiki 相关页面，并在 log.md 中留下记录
 2. `/note-ingest raw/reports/xxx.pdf` 能读取本地 PDF 内容并走相同流程
-3. `/note-query VLCC运价驱动因素` 能读取 wiki 相关页面并生成带引用的答案，询问是否归档
-4. `/note-lint` 能检测出现有 wiki 中的概念孤儿和孤立页面，输出分级报告
-5. `index.md` 在每次 ingest 后被自动更新，保持与实际页面同步
-6. `log.md` 的所有条目均以 `## [YYYY-MM-DD]` 开头，可用 grep 解析
-7. 所有命令执行后只 `git add`，不自动 commit
+3. `/note-check-feeds` 能读取 `sources/feeds.opml`，拉取各 feed 最新条目，按高相关/可能相关分级呈现，用户选择后触发 note-ingest 流程
+4. `/note-check-feeds` 能正确跳过 log.md 中已记录的 URL（去重）
+5. `/note-query VLCC运价驱动因素` 能读取 wiki 相关页面并生成带引用的答案，询问是否归档
+6. `/note-lint` 能检测出现有 wiki 中的概念孤儿和孤立页面，输出分级报告
+7. `index.md` 在每次 ingest 后被自动更新，保持与实际页面同步
+8. `log.md` 的所有条目均以 `## [YYYY-MM-DD]` 开头，可用 grep 解析
+9. 所有命令执行后只 `git add`，不自动 commit
+10. `note-deep` / `note-data` / `note-foundation` 读取 `sources/sources.md`（而非旧路径 `02_data/sources.md`）正常工作
 
 ---
 
