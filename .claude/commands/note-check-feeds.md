@@ -18,7 +18,7 @@
 - 从 `<item>` 或 `<entry>` 元素中提取：标题（title）、链接（link）、发布日期（pubDate 或 published）、摘要（description，取前200字）
 - 如 feed 返回错误或超时，记录"[来源名] 抓取失败"，跳过继续处理下一个
 
-跳过在 log.md 中已有 ingest 记录（URL 完全匹配）的条目。
+跳过标题已出现在 log.md ingest 记录中的条目（标题包含匹配即视为重复）。
 
 ## 第四步：评估相关度，分三级
 
@@ -69,6 +69,14 @@
 ```
 ## [YYYY-MM-DD] check-feeds | 检查 X 个 feed，发现 N 条新内容，摄入 M 条
 ```
+
+## 第八步：暂存变更
+
+```bash
+git add log.md
+```
+
+（note-ingest 子流程已各自暂存其修改的 wiki 文件，此处只需补充 log.md）
 
 ## 完成后汇报
 
