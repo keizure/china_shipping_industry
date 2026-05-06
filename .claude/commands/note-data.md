@@ -13,7 +13,7 @@
 
 ## 第二步：读取信息源清单
 
-读取 `02_data/sources.md`，获取官方来源的具体 URL 和访问状态。
+读取 `sources/sources.md`，获取官方来源的具体 URL 和访问状态。
 
 ## 第三步：读取现有数据文件
 
@@ -64,12 +64,24 @@
 ---
 ```
 
+## 第七点五步：追加 log.md
+
+在 `log.md` 末尾追加一行：
+
+```
+## [今日日期，格式 YYYY-MM-DD] note-data | 更新 [指数名称/数据类型]，数据截至 [数据日期]
+```
+
+## 第七点七步：更新 index.md
+
+将 `index.md` 中本次更新的数据页面对应行的"最后更新"列改为今日日期。
+
 ## 第八步：暂存变更
 
 在项目根目录执行：
 
 ```bash
-git add 02_data/ README.md CHANGELOG.md
+git add 02_data/ README.md CHANGELOG.md log.md index.md
 ```
 
 不要 commit，等待用户审查。

@@ -19,7 +19,7 @@
 
 ## 第三步：读取信息源清单
 
-读取 `02_data/sources.md`，了解官方信息源的地址和可信度分级：
+读取 `sources/sources.md`，了解官方信息源的地址和可信度分级：
 - 第一级：中国官方机构（CANSI、上海航交所、交通运输部）
 - 第二级：国际权威机构（IMO、UNCTAD、Baltic Exchange）
 - 第三级：专业行业媒体（克拉克森、Alphaliner、Lloyd's List）
@@ -89,12 +89,29 @@
 ---
 ```
 
+## 第八点五步：追加 log.md
+
+在 `log.md` 末尾追加一行：
+
+```
+## [今日日期，格式 YYYY-MM-DD] note-deep | 新增/更新 [文件名]
+```
+
+## 第八点七步：更新 index.md
+
+**新文件**：在 `index.md` 的"深度研究层（01_deep_dives）"表格末尾添加一行：
+```
+| [文件名.md](01_deep_dives/文件名.md) | [一句话摘要] | [今日日期] |
+```
+
+**已有文件**：将 `index.md` 中该页面对应行的"最后更新"列改为今日日期。
+
 ## 第九步：暂存变更
 
 执行：
 
 ```bash
-git add 01_deep_dives/ README.md CHANGELOG.md
+git add 01_deep_dives/ README.md CHANGELOG.md log.md index.md
 ```
 （在项目根目录执行，即知识库的顶层目录）
 

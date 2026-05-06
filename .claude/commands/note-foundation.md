@@ -16,7 +16,7 @@
 
 完整读取目标文件，理解现有结构、分类方式和写作风格。
 
-同时读取 `02_data/sources.md` 获取可信度分级标准：
+同时读取 `sources/sources.md` 获取可信度分级标准：
 - 第一级：中国官方机构（CANSI、上海航交所、交通运输部）
 - 第二级：国际权威机构（IMO、UNCTAD、Baltic Exchange）
 - 第三级：专业行业媒体（克拉克森、Alphaliner、Lloyd's List）
@@ -36,7 +36,7 @@
 - 公司信息：搜索公司最新规模数据和近期重要动态
 - 行业内容：搜索官方报告或权威媒体信息
 
-按 sources.md 的可信度标准过滤，优先使用第一、二级来源。
+按 `sources/sources.md` 的可信度标准过滤，优先使用第一、二级来源。
 
 ## 第五步：精准插入内容
 
@@ -61,12 +61,24 @@
 ---
 ```
 
+## 第六点五步：追加 log.md
+
+在 `log.md` 末尾追加一行：
+
+```
+## [今日日期，格式 YYYY-MM-DD] note-foundation | 更新 [目标文件名]：[操作描述]
+```
+
+## 第六点七步：更新 index.md（仅当修改了已有页面时）
+
+读取 `index.md`，找到本次修改的页面对应行，将"最后更新"列改为今日日期。
+
 ## 第七步：暂存变更
 
 在项目根目录执行：
 
 ```bash
-git add 00_foundation/ CHANGELOG.md
+git add 00_foundation/ CHANGELOG.md log.md index.md
 ```
 
 不要 commit，等待用户审查。
