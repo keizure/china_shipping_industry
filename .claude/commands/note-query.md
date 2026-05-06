@@ -30,9 +30,9 @@
 **是** → 询问："追加到现有页面（请告知页面名），还是新建页面（请告知主题）？"
   - 执行写入
   - 更新 `index.md` 对应行的"最后更新"列（或新增行）
-  - 执行 `git add <修改的文件> index.md log.md`
+  - 执行 `git add <修改的文件> index.md`
 
-**否** → 直接追加 `log.md`，执行 `git add log.md`
+**否** → 直接进入第六步
 
 ## 第六步：追加 log.md
 
@@ -40,3 +40,5 @@
 ```
 ## [YYYY-MM-DD] query | [问题摘要（≤15字）] [archived → 路径 或 not-archived]
 ```
+
+执行 `git add log.md`
