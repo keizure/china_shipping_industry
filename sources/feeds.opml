@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<opml version="2.0">
+  <head>
+    <title>中国船运行业知识库订阅源</title>
+    <dateCreated>2026-05-06</dateCreated>
+  </head>
+  <body>
+    <outline text="国际航运媒体" title="国际航运媒体">
+      <outline type="rss"
+        text="TradeWinds"
+        title="TradeWinds"
+        xmlUrl="https://www.tradewindsnews.com/rss"
+        htmlUrl="https://www.tradewindsnews.com"/>
+      <outline type="rss"
+        text="Splash247"
+        title="Splash247"
+        xmlUrl="https://splash247.com/feed/"
+        htmlUrl="https://splash247.com"/>
+      <outline type="rss"
+        text="Lloyd's List"
+        title="Lloyd's List"
+        xmlUrl="https://www.lloydslist.com/feed"
+        htmlUrl="https://www.lloydslist.com"/>
+    </outline>
+    <outline text="行业分析机构" title="行业分析机构">
+      <outline type="rss"
+        text="BIMCO Market Analysis"
+        title="BIMCO Market Analysis"
+        xmlUrl="https://www.bimco.org/rss/news"
+        htmlUrl="https://www.bimco.org/news/market-analysis"/>
+    </outline>
+    <outline text="中文媒体" title="中文媒体">
+      <!-- 中文 RSS 源待补充：航运界、中华航运网等，请在 RSS 阅读器中验证后添加 -->
+    </outline>
+  </body>
+</opml>
